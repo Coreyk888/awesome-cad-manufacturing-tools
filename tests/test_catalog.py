@@ -1,10 +1,11 @@
 from collections import Counter
+from datetime import date
 import subprocess
 import sys
 import unittest
 from urllib.parse import urlsplit
 
-from scripts.catalog import load_catalog, ROOT
+from scripts.catalog import load_catalog, METADATA_COLUMNS, ROOT
 
 
 class Catalog(unittest.TestCase):
@@ -20,6 +21,23 @@ class Catalog(unittest.TestCase):
         self.assertGreaterEqual(len(entries), 40)
         self.assertTrue(all(8 < len(entry["description"]) < 180 for entry in entries))
         self.assertTrue(all(count >= 3 for count in Counter(entry["category"] for entry in entries).values()))
+
+    def test_official_metadata_is_valid(self):
+        for entry in load_catalog():
+            with self.subTest(resource=entry["name"]):
+                for field in METADATA_COLUMNS:
+                    self.assertTrue(entry[field].strip())
+                self.assertLessEqual(date.fromisoformat(entry["last_verified"]), date.today())
+                self.assertIn(entry["browser_local"].split(",")[0],
+                              {"Yes", "No", "Not applicable", "Not documented"})
+                sources = entry["official_sources"].split()
+                self.assertIn(entry["url"], sources)
+                self.assertEqual(len(sources), len(set(sources)))
+                for source in sources:
+                    url = urlsplit(source)
+                    self.assertEqual(url.scheme, "https")
+                    self.assertTrue(url.hostname)
+                    self.assertFalse(url.username or url.password)
 
     def test_readme_matches_catalog(self):
         subprocess.run([sys.executable, "scripts/catalog.py", "--check"], cwd=ROOT, check=True)

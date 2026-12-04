@@ -10,7 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lycheeverse/lychee-action@v2
+      - uses: actions/setup-python@v5
         with:
-          args: '--no-progress --max-concurrency 4 --max-retries 1 --timeout 20 README.md'
-          fail: true
+          python-version: '3.12'
+      - run: python scripts/check_links.py --json link-report.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resource-link-report
+          path: link-report.json

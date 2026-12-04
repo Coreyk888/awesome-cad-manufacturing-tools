@@ -2,6 +2,13 @@
 
 A reference for exchanging CAD files, preparing drawings, inspecting geometry, and selecting tools for workshops and manufacturing. Entries link to project, vendor, or institutional sources. Tool capabilities and licenses are described by their respective publishers.
 
+[![Validate resource catalog](https://github.com/Coreyk888/awesome-cad-manufacturing-tools/actions/workflows/catalog.yml/badge.svg?branch=main)](https://github.com/Coreyk888/awesome-cad-manufacturing-tools/actions/workflows/catalog.yml)
+[![Check resource links](https://github.com/Coreyk888/awesome-cad-manufacturing-tools/actions/workflows/link-check.yml/badge.svg?branch=main)](https://github.com/Coreyk888/awesome-cad-manufacturing-tools/actions/workflows/link-check.yml)
+
+[Compare the 52 resources](docs/resource-metadata.md) · [Download the TSV](resources.tsv) · [Changes](CHANGELOG.md)
+
+**Maintainer disclosure.** OnlineCADTools maintains this catalog and publishes the OnlineCADTools STEP Viewer listed below. Independent resources retain their original positions and verification criteria.
+
 <!-- BEGIN CATALOG -->
 
 ## Contents
@@ -75,7 +82,7 @@ A reference for exchanging CAD files, preparing drawings, inspecting geometry, a
 - [OpenCascade.js](https://github.com/donalffons/opencascade.js) — WebAssembly bindings for using OCCT from JavaScript.
 - [replicad](https://replicad.xyz/) — JavaScript modeling library and browser workbench based on OCCT.
 - [JSCAD](https://openjscad.xyz/) — JavaScript-based parametric modeling with browser and programmatic workflows.
-- [CADmium](https://github.com/CADmium-Co/CADmium) — Open-source browser CAD development project built with Rust and WebAssembly.
+- [CADmium](https://github.com/CADmium-Co/CADmium) — Browser CAD development project built with Rust and WebAssembly.
 - [Open CASCADE Technology](https://github.com/Open-Cascade-SAS/OCCT) — CAD kernel for solid and surface modeling, visualization and data exchange.
 - [Three.js](https://threejs.org/) — General-purpose 3D rendering library for browser applications.
 - [dxf-viewer](https://github.com/vagran/dxf-viewer) — JavaScript viewer for integrating DXF display into web applications.

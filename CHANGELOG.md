@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-04
+
+- Link the Three.js format evidence directly to the current glTF, OBJ and STL loader documentation.
+
 ## 1.0.0 — 2026-12-04
 
 - Added publisher evidence and seven comparable fields to all 52 existing resources.

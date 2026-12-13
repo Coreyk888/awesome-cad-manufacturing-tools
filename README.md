@@ -48,6 +48,7 @@ A reference for exchanging CAD files, preparing drawings, inspecting geometry, a
 - [ezdxf](https://ezdxf.readthedocs.io/) — Python library for creating, reading, auditing and transforming DXF files.
 - [GDAL DXF driver](https://gdal.org/en/stable/drivers/vector/dxf.html) — GDAL vector driver and documentation for CAD-to-GIS DXF workflows.
 - [Autodesk DXF Reference](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-DXF/files/GUID-A35B8C2A-1885-4A8E-8533-E61D8A423D62.htm) — Autodesk reference for DXF sections, entities and group codes.
+- [Structural CAD Analyzer](https://serhanapak.github.io/pafta_araci/) — Traces column, beam, wall and grid candidates in structural DXF plans back to their source geometry.
 
 ## STL, meshes and geometry validation
 
